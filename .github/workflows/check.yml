@@ -1,0 +1,30 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: BA7IEE/OAR-API
+          ref: 12d8d7f065d3b6ee63ab8617fef9924eeec73512
+          path: .api-upstream
+          persist-credentials: false
+      - run: node scripts/verify-contract.mjs .api-upstream
+      - run: npm test
