@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: BA7IEE/OAR-API
-          ref: 2ad58a76182f31794543ebec180eb2225a30fd29
+          ref: 12d8d7f065d3b6ee63ab8617fef9924eeec73512
           path: .api-upstream
           persist-credentials: false
       - run: node scripts/verify-contract.mjs .api-upstream
